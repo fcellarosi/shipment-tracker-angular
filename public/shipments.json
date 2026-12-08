@@ -1,0 +1,10 @@
+[
+  { "id": "S-1001", "reference": "REF-48213", "customer": "Gulf Fresh Foods", "origin": "Jebel Ali", "destination": "Abu Dhabi", "status": "in_transit", "eta": "2026-12-10", "lat": 24.75, "lng": 54.95 },
+  { "id": "S-1002", "reference": "REF-48214", "customer": "Al Noor Trading", "origin": "Dubai", "destination": "Sharjah", "status": "delivered", "eta": "2026-12-05", "lat": 25.3463, "lng": 55.4209 },
+  { "id": "S-1003", "reference": "REF-48215", "customer": "Desert Tools LLC", "origin": "Abu Dhabi", "destination": "Al Ain", "status": "delayed", "eta": "2026-12-12", "lat": 24.3, "lng": 55.1 },
+  { "id": "S-1004", "reference": "REF-48216", "customer": "Falcon Pharma", "origin": "Dubai", "destination": "Fujairah", "status": "created", "eta": "2026-12-14", "lat": 25.2048, "lng": 55.2708 },
+  { "id": "S-1005", "reference": "REF-48217", "customer": "Marina Retail Group", "origin": "Sharjah", "destination": "Ras Al Khaimah", "status": "in_transit", "eta": "2026-12-11", "lat": 25.58, "lng": 55.75 },
+  { "id": "S-1006", "reference": "REF-48218", "customer": "Al Noor Trading", "origin": "Khalifa Port", "destination": "Dubai", "status": "delivered", "eta": "2026-12-04", "lat": 25.2048, "lng": 55.2708 },
+  { "id": "S-1007", "reference": "REF-48219", "customer": "Desert Tools LLC", "origin": "Jebel Ali", "destination": "Umm Al Quwain", "status": "delayed", "eta": "2026-12-15", "lat": 25.3, "lng": 55.3 },
+  { "id": "S-1008", "reference": "REF-48220", "customer": "Falcon Pharma", "origin": "Abu Dhabi", "destination": "Dubai", "status": "in_transit", "eta": "2026-12-09", "lat": 24.85, "lng": 54.8 }
+]

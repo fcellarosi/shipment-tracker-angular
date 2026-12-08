@@ -1,0 +1,24 @@
+<h2>Shipments ({{ total() }})</h2>
+
+@if (loading()) {
+  <p>Loading...</p>
+} @else if (error()) {
+  <p>{{ error() }}</p>
+} @else {
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Customer</th><th>Route</th><th>Status</th><th>ETA</th></tr>
+    </thead>
+    <tbody>
+      @for (s of shipments(); track s.id) {
+        <tr>
+          <td>{{ s.id }}</td>
+          <td>{{ s.customer }}</td>
+          <td>{{ s.origin }} → {{ s.destination }}</td>
+          <td>{{ s.status }}</td>
+          <td>{{ s.eta }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
