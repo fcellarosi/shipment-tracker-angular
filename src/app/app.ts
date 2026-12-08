@@ -3,7 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import { ShipmentList } from './shipment-list/shipment-list';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, ShipmentList],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
