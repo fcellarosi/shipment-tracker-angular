@@ -1,14 +1,19 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { ShipmentList } from './shipment-list/shipment-list';
-import { ShipmentForm } from './shipment-form/shipment-form';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { AuthService } from './auth.service';
 
 @Component({
-  imports: [RouterOutlet, ShipmentList, ShipmentForm],
   selector: 'app-root',
-  styleUrl: './app.css',
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
   templateUrl: './app.html',
+  styleUrl: './app.css',
 })
 export class App {
-  protected readonly title = signal('shipment-tracker');
+  readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+
+  signOut(): void {
+    this.auth.signOut();
+    this.router.navigateByUrl('/shipments');
+  }
 }

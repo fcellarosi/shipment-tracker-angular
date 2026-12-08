@@ -1,2 +1,16 @@
-<app-shipment-form />
-<app-shipment-list />
+<header>
+  <nav>
+    <a routerLink="/shipments" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Shipments</a>
+    <a routerLink="/shipments/new" routerLinkActive="active">New shipment</a>
+  </nav>
+
+  @if (auth.isLoggedIn()) {
+    <button type="button" (click)="signOut()">Sign out</button>
+  } @else {
+    <a routerLink="/login">Sign in</a>
+  }
+</header>
+
+<main>
+  <router-outlet />
+</main>

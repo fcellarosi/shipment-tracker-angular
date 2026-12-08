@@ -3,6 +3,7 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { ShipmentsService } from '../shipment.service';
 import { CITY_NAMES } from '../cities';
 import { differentCities, notInPast } from '../validators';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-shipment-form',
@@ -12,6 +13,7 @@ import { differentCities, notInPast } from '../validators';
 export class ShipmentForm {
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly service = inject(ShipmentsService);
+  private readonly router = inject(Router);
 
   readonly cities = CITY_NAMES;
   readonly savedId = signal<string | null>(null);
@@ -31,8 +33,7 @@ export class ShipmentForm {
       this.form.markAllAsTouched();
       return;
     }
-    const created = this.service.create(this.form.getRawValue());
-    this.savedId.set(created.id);
-    this.form.reset();
+    this.service.create(this.form.getRawValue());
+    this.router.navigateByUrl('/shipments');
   }
 }
