@@ -11,3 +11,10 @@ export interface Shipment {
   lat: number;
   lng: number;
 }
+
+export interface NewShipment {
+  customer: string;
+  origin: string;
+  destination: string;
+  eta: string;
+}

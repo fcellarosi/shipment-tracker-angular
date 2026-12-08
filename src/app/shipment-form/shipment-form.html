@@ -1,0 +1,62 @@
+<h2>New shipment</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <div>
+    <label for="customer">Customer</label>
+    <input id="customer" formControlName="customer" />
+    @if (form.controls.customer.touched) {
+      @if (form.controls.customer.hasError('required')) {
+        <small>Customer is required.</small>
+      } @else if (form.controls.customer.hasError('minlength')) {
+        <small>At least 3 characters.</small>
+      }
+    }
+  </div>
+
+  <div>
+    <label for="origin">Origin</label>
+    <select id="origin" formControlName="origin">
+      <option value="" disabled>Select a city</option>
+      @for (c of cities; track c) {
+        <option [value]="c">{{ c }}</option>
+      }
+    </select>
+    @if (form.controls.origin.touched && form.controls.origin.hasError('required')) {
+      <small>Origin is required.</small>
+    }
+  </div>
+
+  <div>
+    <label for="destination">Destination</label>
+    <select id="destination" formControlName="destination">
+      <option value="" disabled>Select a city</option>
+      @for (c of cities; track c) {
+        <option [value]="c">{{ c }}</option>
+      }
+    </select>
+    @if (form.controls.destination.touched && form.controls.destination.hasError('required')) {
+      <small>Destination is required.</small>
+    }
+    @if (form.hasError('sameCity') && form.controls.destination.touched) {
+      <small>Origin and destination must be different.</small>
+    }
+  </div>
+
+  <div>
+    <label for="eta">ETA</label>
+    <input id="eta" type="date" formControlName="eta" />
+    @if (form.controls.eta.touched) {
+      @if (form.controls.eta.hasError('required')) {
+        <small>ETA is required.</small>
+      } @else if (form.controls.eta.hasError('pastDate')) {
+        <small>ETA can't be in the past.</small>
+      }
+    }
+  </div>
+
+  <button type="submit">Create shipment</button>
+</form>
+
+@if (savedId(); as id) {
+  <p>Shipment {{ id }} created.</p>
+}
