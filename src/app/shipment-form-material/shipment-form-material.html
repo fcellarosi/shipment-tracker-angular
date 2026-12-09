@@ -1,0 +1,35 @@
+<form [formGroup]="form()" (ngSubmit)="submitted.emit()" class="form">
+  <mat-form-field appearance="outline">
+    <mat-label>Customer</mat-label>
+    <input matInput formControlName="customer" />
+    <mat-error>{{ errorMessage(form(), 'customer') }}</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Origin</mat-label>
+    <mat-select formControlName="origin">
+      @for (c of cities(); track c) {
+        <mat-option [value]="c">{{ c }}</mat-option>
+      }
+    </mat-select>
+    <mat-error>{{ errorMessage(form(), 'origin') }}</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Destination</mat-label>
+    <mat-select formControlName="destination" [errorStateMatcher]="sameCityMatcher">
+      @for (c of cities(); track c) {
+        <mat-option [value]="c">{{ c }}</mat-option>
+      }
+    </mat-select>
+    <mat-error>{{ errorMessage(form(), 'destination') }}</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>ETA</mat-label>
+    <input matInput type="date" formControlName="eta" />
+    <mat-error>{{ errorMessage(form(), 'eta') }}</mat-error>
+  </mat-form-field>
+
+  <button matButton="filled" type="submit">Create shipment</button>
+</form>

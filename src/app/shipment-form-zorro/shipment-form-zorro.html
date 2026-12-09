@@ -1,0 +1,39 @@
+<form nz-form nzLayout="vertical" [formGroup]="form()" (ngSubmit)="submitted.emit()" class="form">
+  <nz-form-item>
+    <nz-form-label nzFor="customer" nzRequired>Customer</nz-form-label>
+    <nz-form-control [nzValidateStatus]="statusFor('customer')" [nzErrorTip]="errorFor('customer')">
+      <input nz-input id="customer" formControlName="customer" />
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-label nzFor="origin" nzRequired>Origin</nz-form-label>
+    <nz-form-control [nzValidateStatus]="statusFor('origin')" [nzErrorTip]="errorFor('origin')">
+      <nz-select nzId="origin" formControlName="origin" nzPlaceHolder="Select a city">
+        @for (c of cities(); track c) {
+          <nz-option [nzValue]="c" [nzLabel]="c" />
+        }
+      </nz-select>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-label nzFor="destination" nzRequired>Destination</nz-form-label>
+    <nz-form-control [nzValidateStatus]="statusFor('destination')" [nzErrorTip]="errorFor('destination')">
+      <nz-select nzId="destination" formControlName="destination" nzPlaceHolder="Select a city">
+        @for (c of cities(); track c) {
+          <nz-option [nzValue]="c" [nzLabel]="c" />
+        }
+      </nz-select>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-label nzFor="eta" nzRequired>ETA</nz-form-label>
+    <nz-form-control [nzValidateStatus]="statusFor('eta')" [nzErrorTip]="errorFor('eta')">
+      <input nz-input id="eta" type="date" formControlName="eta" />
+    </nz-form-control>
+  </nz-form-item>
+
+  <button nz-button nzType="primary" type="submit">Create shipment</button>
+</form>

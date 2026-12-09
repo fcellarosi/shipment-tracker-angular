@@ -1,32 +1,25 @@
-import { Component, inject, signal } from '@angular/core';
-import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, inject } from '@angular/core';
+import { NonNullableFormBuilder } from '@angular/forms';
+import { Router } from '@angular/router';
 import { ShipmentsService } from '../shipment.service';
 import { CITY_NAMES } from '../cities';
-import { differentCities, notInPast } from '../validators';
-import { Router } from '@angular/router';
+import { UiLibraryService } from '../ui-library-service';
+import { createShipmentForm } from './shipment-form.factory';
+import { ShipmentFormMaterial } from '../shipment-form-material/shipment-form-material';
+import { ShipmentFormZorro } from '../shipment-form-zorro/shipment-form-zorro';
 
 @Component({
   selector: 'app-shipment-form',
-  imports: [ReactiveFormsModule],
+  imports: [ShipmentFormMaterial, ShipmentFormZorro],
   templateUrl: './shipment-form.html',
 })
 export class ShipmentForm {
-  private readonly fb = inject(NonNullableFormBuilder);
   private readonly service = inject(ShipmentsService);
   private readonly router = inject(Router);
+  protected readonly ui = inject(UiLibraryService);
 
   readonly cities = CITY_NAMES;
-  readonly savedId = signal<string | null>(null);
-
-  readonly form = this.fb.group(
-    {
-      customer: ['', [Validators.required, Validators.minLength(3)]],
-      origin: ['', Validators.required],
-      destination: ['', Validators.required],
-      eta: ['', [Validators.required, notInPast]],
-    },
-    { validators: differentCities },
-  );
+  readonly form = createShipmentForm(inject(NonNullableFormBuilder));
 
   submit(): void {
     if (this.form.invalid) {
