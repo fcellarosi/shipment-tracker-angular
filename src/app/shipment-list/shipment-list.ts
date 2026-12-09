@@ -16,12 +16,13 @@ import { ShipmentStatus } from '../shipment.model';
 import { UiLibraryService } from '../ui-library-service';
 import { ShipmentTableMaterial } from '../shipment-table-material/shipment-table-material';
 import { ShipmentTableZorro } from '../shipment-table-zorro/shipment-table-zorro';
+import { ShipmentMap } from '../shipment-map/shipment-map';
 
 type StatusFilter = ShipmentStatus | 'all';
 
 @Component({
   selector: 'app-shipment-list',
-  imports: [ReactiveFormsModule, ShipmentTableMaterial, ShipmentTableZorro],
+  imports: [ReactiveFormsModule, ShipmentTableMaterial, ShipmentTableZorro, ShipmentMap],
   templateUrl: './shipment-list.html',
 })
 export class ShipmentList {

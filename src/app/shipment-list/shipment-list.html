@@ -12,6 +12,8 @@
   </select>
 </div>
 
+<app-shipment-map [shipments]="shipments()" />
+
 @if (loading()) {
   <p>Loading...</p>
 } @else if (error()) {
