@@ -17,22 +17,8 @@
 } @else if (error()) {
   <p>{{ error() }}</p>
 } @else {
-  <table>
-    <thead>
-      <tr><th>ID</th><th>Customer</th><th>Route</th><th>Status</th><th>ETA</th></tr>
-    </thead>
-    <tbody>
-      @for (s of shipments(); track s.id) {
-        <tr>
-          <td>{{ s.id }}</td>
-          <td>{{ s.customer }}</td>
-          <td>{{ s.origin }} → {{ s.destination }}</td>
-          <td>{{ s.status }}</td>
-          <td>{{ s.eta }}</td>
-        </tr>
-      } @empty {
-        <tr><td colspan="5">No shipments match your filters.</td></tr>
-      }
-    </tbody>
-  </table>
+  @switch (ui.library()) {
+    @case ('material') { <app-shipment-table-material [shipments]="shipments()" /> }
+    @case ('zorro') { <app-shipment-table-zorro [shipments]="shipments()" /> }
+  }
 }

@@ -3,6 +3,10 @@
     <a routerLink="/shipments" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Shipments</a>
     <a routerLink="/shipments/new" routerLinkActive="active">New shipment</a>
   </nav>
+  <select [value]="ui.library()" (change)="ui.library.set($any($event.target).value)">
+    <option value="material">Angular Material</option>
+    <option value="zorro">NG-ZORRO</option>
+  </select>
 
   @if (auth.isLoggedIn()) {
     <button type="button" (click)="signOut()">Sign out</button>

@@ -1,0 +1,18 @@
+<nz-table #table [nzData]="shipments()" [nzFrontPagination]="false"
+          [nzShowPagination]="false" nzSize="middle"
+          nzNoResult="No shipments match your filters.">
+  <thead>
+    <tr><th>ID</th><th>Customer</th><th>Route</th><th>Status</th><th>ETA</th></tr>
+  </thead>
+  <tbody>
+    @for (s of table.data; track s.id) {
+      <tr>
+        <td>{{ s.id }}</td>
+        <td>{{ s.customer }}</td>
+        <td>{{ s.origin }} → {{ s.destination }}</td>
+        <td><app-status-badge [status]="s.status" /></td>
+        <td>{{ s.eta | date: 'dd/MM/yyyy' }}</td>
+      </tr>
+    }
+  </tbody>
+</nz-table>

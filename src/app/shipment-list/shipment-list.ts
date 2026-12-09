@@ -13,16 +13,20 @@ import {
 } from 'rxjs';
 import { ShipmentsService } from '../shipment.service';
 import { ShipmentStatus } from '../shipment.model';
+import { UiLibraryService } from '../ui-library-service';
+import { ShipmentTableMaterial } from '../shipment-table-material/shipment-table-material';
+import { ShipmentTableZorro } from '../shipment-table-zorro/shipment-table-zorro';
 
 type StatusFilter = ShipmentStatus | 'all';
 
 @Component({
   selector: 'app-shipment-list',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, ShipmentTableMaterial, ShipmentTableZorro],
   templateUrl: './shipment-list.html',
 })
 export class ShipmentList {
   private readonly service = inject(ShipmentsService);
+  protected readonly ui = inject(UiLibraryService);
 
   readonly searchControl = new FormControl('', { nonNullable: true });
   readonly statusControl = new FormControl<StatusFilter>('all', { nonNullable: true });
