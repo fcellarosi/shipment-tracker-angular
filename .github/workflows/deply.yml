@@ -1,0 +1,54 @@
+name: Test and deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # also lets you start it by hand from the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # If a test fails, the pipeline stops here and nothing is published
+      - run: npx ng test --watch=false
+
+      # The app lives in a sub-folder (/shipment-tracker-angular/), not at the domain root
+      - run: npx ng build --base-href /shipment-tracker-angular/
+
+      # GitHub Pages doesn't know the Angular routes: on a reload of /shipments/new it would
+      # answer 404. Serving index.html as the 404 page lets the Angular router take over.
+      - run: cp dist/shipment-tracker/browser/index.html dist/shipment-tracker/browser/404.html
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/shipment-tracker/browser
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
