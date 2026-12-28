@@ -4,6 +4,12 @@ A logistics dashboard built with Angular 22: a filterable shipment list, a clust
 
 **Live demo:** https://fcellarosi.github.io/shipment-tracker-angular/
 
+![Shipment list and map in Angular Material, with the route of the selected shipment](docs/material.jpg)
+
+The same page after switching to NG-ZORRO:
+
+![The same shipment list and map in NG-ZORRO](docs/ng-zorro.jpg)
+
 Customers and shipments are invented. There is no backend: data comes from a JSON file with ETAs relative to today, so the demo never looks out of date, and shipments you create last until you reload the page.
 
 ## Features
