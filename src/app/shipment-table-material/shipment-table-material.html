@@ -1,7 +1,16 @@
 <table mat-table [dataSource]="shipments()">
   <ng-container matColumnDef="id">
     <th mat-header-cell *matHeaderCellDef>ID</th>
-    <td mat-cell *matCellDef="let s">{{ s.id }}</td>
+    <td mat-cell *matCellDef="let s">
+      <!-- A real button makes the row reachable by keyboard; the click bubbles up to the row -->
+      <button
+        type="button"
+        class="cursor-pointer font-medium whitespace-nowrap text-brand"
+        [attr.aria-pressed]="s.id === selectedId()"
+      >
+        {{ s.id }}
+      </button>
+    </td>
   </ng-container>
   <ng-container matColumnDef="customer">
     <th mat-header-cell *matHeaderCellDef>Customer</th>
@@ -17,11 +26,20 @@
   </ng-container>
   <ng-container matColumnDef="eta">
     <th mat-header-cell *matHeaderCellDef>ETA</th>
-    <td mat-cell *matCellDef="let s">{{ s.eta | date: 'dd/MM/yyyy' }}</td>
+    <td mat-cell *matCellDef="let s" class="whitespace-nowrap">
+      {{ s.eta | date: 'dd/MM/yyyy' }}
+      <span class="block text-xs text-muted">{{ s.eta | relativeDay }}</span>
+    </td>
   </ng-container>
 
-  <tr mat-header-row *matHeaderRowDef="columns"></tr>
-  <tr mat-row *matRowDef="let row; columns: columns"></tr>
+  <tr mat-header-row *matHeaderRowDef="columns; sticky: true"></tr>
+  <tr
+    mat-row
+    *matRowDef="let row; columns: columns"
+    class="cursor-pointer hover:bg-mist"
+    [class.is-selected]="row.id === selectedId()"
+    (click)="shipmentSelected.emit(row.id)"
+  ></tr>
   <tr class="mat-mdc-row" *matNoDataRow>
     <td class="mat-mdc-cell" [attr.colspan]="columns.length">No shipments match your filters.</td>
   </tr>

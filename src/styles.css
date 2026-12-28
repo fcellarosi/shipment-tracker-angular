@@ -2,7 +2,28 @@
    would beat Tailwind utilities, which live in a layer. This flag lets the utilities win. */
 @import 'tailwindcss' important;
 
-/* Shared by every page: white panel with a soft border */
-@utility card {
-  @apply rounded-xl border border-slate-200 bg-white shadow-sm;
+/* App palette: each colour becomes a Tailwind utility (bg-ink, text-brand, border-line...) */
+@theme {
+  --color-ink: #10243e;
+  --color-brand: #006a6a; /* same as the Material primary and the NG-ZORRO @primary-color */
+  --color-muted: #52657a;
+  --color-line: #d5dfe5;
+  --color-mist: #eef4f6;
+}
+
+/* Selected table row. Global because both the Material and NG-ZORRO tables use it;
+   !important because NG-ZORRO sets its own cell background on hover. */
+.is-selected > td {
+  background: #dcefee !important;
+}
+.is-selected > td:first-child {
+  box-shadow: inset 4px 0 0 var(--color-brand);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+header :focus-visible {
+  outline-color: #fff;
 }

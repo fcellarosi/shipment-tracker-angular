@@ -12,6 +12,9 @@ export interface Shipment {
   lng: number;
 }
 
+// A row of shipments.json: the ETA is relative to today, so the demo data never goes stale
+export type ShipmentRecord = Omit<Shipment, 'eta'> & { etaInDays: number };
+
 export interface NewShipment {
   customer: string;
   origin: string;

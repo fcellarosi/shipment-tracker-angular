@@ -1,33 +1,42 @@
-<div class="flex min-h-screen flex-col bg-slate-50">
-  <header class="bg-slate-900 text-white">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3">
-      <a routerLink="/shipments" class="text-lg font-semibold text-white">Shipment Tracker</a>
+<div class="flex min-h-screen flex-col bg-white">
+  <header class="bg-ink text-white lg:sticky lg:top-0 lg:z-10 lg:h-14">
+    <div class="flex h-full flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3 lg:px-6 lg:py-0">
+      <a routerLink="/shipments" class="flex items-center gap-2 text-lg font-semibold text-white">
+        <!-- A route: covered part solid, remaining part dashed, as on the map -->
+        <svg width="32" height="16" viewBox="0 0 32 16" fill="none" aria-hidden="true">
+          <path d="M4 12h12" stroke="#7fd6d0" stroke-width="2.5" />
+          <path d="M16 12 28 4" stroke="#7fd6d0" stroke-width="2.5" stroke-dasharray="3 3" />
+          <circle cx="4" cy="12" r="3" fill="#7fd6d0" />
+          <circle cx="28" cy="4" r="3" fill="#fff" />
+        </svg>
+        Shipment Tracker
+      </a>
 
       <nav class="flex gap-1">
         <a
           routerLink="/shipments"
-          routerLinkActive="bg-slate-700"
+          routerLinkActive="bg-white/15"
           ariaCurrentWhenActive="page"
           [routerLinkActiveOptions]="{ exact: true }"
-          class="rounded-md px-3 py-1.5 text-white hover:bg-slate-700"
+          class="rounded-md px-3 py-1.5 text-white hover:bg-white/15"
           >Shipments</a
         >
         <a
           routerLink="/shipments/new"
-          routerLinkActive="bg-slate-700"
+          routerLinkActive="bg-white/15"
           ariaCurrentWhenActive="page"
-          class="rounded-md px-3 py-1.5 text-white hover:bg-slate-700"
+          class="rounded-md px-3 py-1.5 text-white hover:bg-white/15"
           >New shipment</a
         >
       </nav>
 
       <div class="flex items-center gap-4 sm:ml-auto">
-        <div role="group" aria-label="UI library" class="flex rounded-lg bg-slate-700 p-1">
+        <div role="group" aria-label="UI library" class="flex rounded-md bg-white/15 p-1">
           @for (lib of libraries; track lib.value) {
             <button
               type="button"
-              class="cursor-pointer rounded-md px-3 py-1"
-              [class]="ui.library() === lib.value ? 'bg-white text-slate-900' : 'text-white'"
+              class="cursor-pointer rounded px-3 py-1"
+              [class]="ui.library() === lib.value ? 'bg-white text-ink' : 'text-white'"
               [attr.aria-pressed]="ui.library() === lib.value"
               (click)="ui.library.set(lib.value)"
             >
@@ -37,7 +46,11 @@
         </div>
 
         @if (auth.isLoggedIn()) {
-          <button type="button" class="cursor-pointer text-white hover:underline" (click)="signOut()">
+          <button
+            type="button"
+            class="cursor-pointer text-white hover:underline"
+            (click)="signOut()"
+          >
             Sign out
           </button>
         } @else {
@@ -47,7 +60,7 @@
     </div>
   </header>
 
-  <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
+  <main class="flex-1">
     <router-outlet />
   </main>
 </div>

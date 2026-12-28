@@ -1,17 +1,44 @@
-<nz-table #table [nzData]="shipments()" [nzFrontPagination]="false"
-          [nzShowPagination]="false" nzSize="middle"
-          nzNoResult="No shipments match your filters.">
+<nz-table
+  #table
+  [nzData]="shipments()"
+  [nzFrontPagination]="false"
+  [nzShowPagination]="false"
+  nzSize="middle"
+  nzNoResult="No shipments match your filters."
+>
   <thead>
-    <tr><th>ID</th><th>Customer</th><th>Route</th><th>Status</th><th>ETA</th></tr>
+    <tr>
+      <th class="sticky top-0 z-10">ID</th>
+      <th class="sticky top-0 z-10">Customer</th>
+      <th class="sticky top-0 z-10">Route</th>
+      <th class="sticky top-0 z-10">Status</th>
+      <th class="sticky top-0 z-10">ETA</th>
+    </tr>
   </thead>
   <tbody>
     @for (s of table.data; track s.id) {
-      <tr>
-        <td>{{ s.id }}</td>
+      <tr
+        class="cursor-pointer"
+        [class.is-selected]="s.id === selectedId()"
+        (click)="shipmentSelected.emit(s.id)"
+      >
+        <td>
+          <!-- A real button makes the row reachable by keyboard; the click bubbles up to the row -->
+          <button
+            type="button"
+            class="cursor-pointer font-medium whitespace-nowrap text-brand"
+            [attr.aria-pressed]="s.id === selectedId()"
+          >
+            {{ s.id }}
+          </button>
+        </td>
         <td>{{ s.customer }}</td>
         <td>{{ s.origin }} → {{ s.destination }}</td>
         <td><app-status-badge [status]="s.status" /></td>
-        <td>{{ s.eta | date: 'dd/MM/yyyy' }}</td>
+        <td class="whitespace-nowrap">
+          {{ s.eta | date: 'dd/MM/yyyy' }}
+          <span class="block text-xs text-muted">{{ s.eta | relativeDay }}</span>
+        </td>
       </tr>
     }
   </tbody>

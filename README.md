@@ -4,12 +4,14 @@ A logistics dashboard built with Angular 22: a filterable shipment list, a clust
 
 **Live demo:** https://fcellarosi.github.io/shipment-tracker-angular/
 
-Customers and shipments are invented. There is no backend: data comes from a JSON file, and shipments you create last until you reload the page.
+Customers and shipments are invented. There is no backend: data comes from a JSON file with ETAs relative to today, so the demo never looks out of date, and shipments you create last until you reload the page.
 
 ## Features
 
 - Search by ID, reference, customer or city, combined with a status filter
-- Leaflet map with marker clustering, always in sync with the filtered list
+- Status totals that double as filters and as the map legend
+- Leaflet map with marker clustering, next to the list and always in sync with it
+- Select a shipment, in the list or on the map, to see its route: solid for the distance covered, dashed for what is left
 - Reactive form with field-level and cross-field validation
 - Demo sign-in with a route guard that returns you to the page you asked for
 - UI library switch, remembered in `localStorage`

@@ -1,0 +1,22 @@
+<div
+  role="group"
+  aria-label="Filter by status"
+  class="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-4"
+>
+  @for (status of statuses; track status) {
+    <button
+      type="button"
+      class="cursor-pointer border-b-3 px-4 py-3 text-left"
+      [class]="selected() === status ? 'bg-mist' : 'bg-white hover:bg-mist'"
+      [style.border-bottom-color]="selected() === status ? colors[status] : 'transparent'"
+      [attr.aria-pressed]="selected() === status"
+      (click)="toggle(status)"
+    >
+      <span class="flex items-center gap-2 text-muted">
+        <span class="size-2.5 rounded-full" [style.background-color]="colors[status]"></span>
+        {{ labels[status] }}
+      </span>
+      <span class="text-3xl font-medium text-ink">{{ counts()[status] }}</span>
+    </button>
+  }
+</div>

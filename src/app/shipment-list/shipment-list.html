@@ -1,7 +1,24 @@
-<h1 class="mb-4 text-2xl font-semibold text-slate-900">Shipments ({{ total() }})</h1>
+<!-- Desktop: exactly as tall as the window (minus the 3.5rem header), so only the table scrolls.
+     Phone: the page scrolls normally, with the map on top. -->
+<div
+  class="lg:grid lg:h-[calc(100dvh-3.5rem)] lg:grid-cols-[minmax(0,58fr)_minmax(0,42fr)] lg:grid-rows-[minmax(0,1fr)]"
+>
+  <app-shipment-map
+    class="m-4 h-72 overflow-hidden rounded-md border border-line lg:order-last lg:my-6 lg:mr-6 lg:ml-0 lg:h-auto"
+    [shipments]="shipments()"
+    [selectedId]="selectedId()"
+    (shipmentSelected)="selectFromMap($event)"
+  />
 
-<div class="flex flex-col gap-4">
-  <section class="card p-4" aria-label="Filters">
+  <div class="flex flex-col gap-5 px-4 pt-2 pb-6 lg:min-h-0 lg:px-6 lg:pt-6">
+    <h1 class="text-2xl font-semibold text-ink">Shipments ({{ total() }})</h1>
+
+    <app-status-summary
+      [counts]="statusCounts()"
+      [selected]="status()"
+      (selectedChange)="statusControl.setValue($event)"
+    />
+
     @switch (ui.library()) {
       @case ('material') {
         <app-shipment-filters-material [search]="searchControl" [status]="statusControl" />
@@ -10,27 +27,36 @@
         <app-shipment-filters-zorro [search]="searchControl" [status]="statusControl" />
       }
     }
-  </section>
 
-  <section class="card" aria-label="Map">
-    <app-shipment-map [shipments]="shipments()" />
-  </section>
-
-  <!-- overflow-x-auto: on a phone the table scrolls sideways, not the whole page -->
-  <section class="card overflow-x-auto" aria-label="Shipment list">
-    @if (loading()) {
-      <p class="p-4 text-slate-600">Loading...</p>
-    } @else if (error()) {
-      <p class="p-4 text-red-700" role="alert">{{ error() }}</p>
-    } @else {
-      @switch (ui.library()) {
-        @case ('material') {
-          <app-shipment-table-material [shipments]="shipments()" />
-        }
-        @case ('zorro') {
-          <app-shipment-table-zorro [shipments]="shipments()" />
+    <!-- Takes the height left over and scrolls inside it; on a phone it only scrolls sideways -->
+    <section class="overflow-auto lg:min-h-0 lg:flex-1" aria-label="Shipment list">
+      @if (loading()) {
+        <div role="status" class="flex flex-col gap-3 motion-safe:animate-pulse">
+          <span class="sr-only">Loading shipments</span>
+          @for (row of [1, 2, 3, 4, 5, 6]; track row) {
+            <div class="h-11 rounded bg-mist"></div>
+          }
+        </div>
+      } @else if (error()) {
+        <p class="text-red-700" role="alert">{{ error() }}</p>
+      } @else {
+        @switch (ui.library()) {
+          @case ('material') {
+            <app-shipment-table-material
+              [shipments]="shipments()"
+              [selectedId]="selectedId()"
+              (shipmentSelected)="toggleSelection($event)"
+            />
+          }
+          @case ('zorro') {
+            <app-shipment-table-zorro
+              [shipments]="shipments()"
+              [selectedId]="selectedId()"
+              (shipmentSelected)="toggleSelection($event)"
+            />
+          }
         }
       }
-    }
-  </section>
+    </section>
+  </div>
 </div>
