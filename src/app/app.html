@@ -1,20 +1,53 @@
-<header>
-  <nav>
-    <a routerLink="/shipments" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Shipments</a>
-    <a routerLink="/shipments/new" routerLinkActive="active">New shipment</a>
-  </nav>
-  <select [value]="ui.library()" (change)="ui.library.set($any($event.target).value)">
-    <option value="material">Angular Material</option>
-    <option value="zorro">NG-ZORRO</option>
-  </select>
+<div class="flex min-h-screen flex-col bg-slate-50">
+  <header class="bg-slate-900 text-white">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3">
+      <a routerLink="/shipments" class="text-lg font-semibold text-white">Shipment Tracker</a>
 
-  @if (auth.isLoggedIn()) {
-    <button type="button" (click)="signOut()">Sign out</button>
-  } @else {
-    <a routerLink="/login">Sign in</a>
-  }
-</header>
+      <nav class="flex gap-1">
+        <a
+          routerLink="/shipments"
+          routerLinkActive="bg-slate-700"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="rounded-md px-3 py-1.5 text-white hover:bg-slate-700"
+          >Shipments</a
+        >
+        <a
+          routerLink="/shipments/new"
+          routerLinkActive="bg-slate-700"
+          ariaCurrentWhenActive="page"
+          class="rounded-md px-3 py-1.5 text-white hover:bg-slate-700"
+          >New shipment</a
+        >
+      </nav>
 
-<main>
-  <router-outlet />
-</main>
+      <div class="flex items-center gap-4 sm:ml-auto">
+        <div role="group" aria-label="UI library" class="flex rounded-lg bg-slate-700 p-1">
+          @for (lib of libraries; track lib.value) {
+            <button
+              type="button"
+              class="cursor-pointer rounded-md px-3 py-1"
+              [class]="ui.library() === lib.value ? 'bg-white text-slate-900' : 'text-white'"
+              [attr.aria-pressed]="ui.library() === lib.value"
+              (click)="ui.library.set(lib.value)"
+            >
+              {{ lib.label }}
+            </button>
+          }
+        </div>
+
+        @if (auth.isLoggedIn()) {
+          <button type="button" class="cursor-pointer text-white hover:underline" (click)="signOut()">
+            Sign out
+          </button>
+        } @else {
+          <a routerLink="/login" class="text-white hover:underline">Sign in</a>
+        }
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
+    <router-outlet />
+  </main>
+</div>

@@ -1,10 +1,12 @@
-<h2>New shipment</h2>
+<section class="card mx-auto max-w-lg p-6">
+  <h1 class="mb-6 text-2xl font-semibold text-slate-900">New shipment</h1>
 
-@switch (ui.library()) {
-  @case ('material') {
-    <app-shipment-form-material [form]="form" [cities]="cities" (submitted)="submit()" />
+  @switch (ui.library()) {
+    @case ('material') {
+      <app-shipment-form-material [form]="form" [cities]="cities" (submitted)="submit()" />
+    }
+    @case ('zorro') {
+      <app-shipment-form-zorro [form]="form" [cities]="cities" (submitted)="submit()" />
+    }
   }
-  @case ('zorro') {
-    <app-shipment-form-zorro [form]="form" [cities]="cities" (submitted)="submit()" />
-  }
-}
+</section>

@@ -1,0 +1,17 @@
+<div class="flex flex-col gap-3 sm:flex-row">
+  <input
+    nz-input
+    nzSize="large"
+    type="search"
+    aria-label="Search shipments"
+    placeholder="Search by ID, customer, city"
+    class="sm:flex-1"
+    [formControl]="search()"
+  />
+
+  <nz-select nzSize="large" class="sm:w-56" [formControl]="status()">
+    @for (o of options; track o.value) {
+      <nz-option [nzValue]="o.value" [nzLabel]="o.label" />
+    }
+  </nz-select>
+</div>

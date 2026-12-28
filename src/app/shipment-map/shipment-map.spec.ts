@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import * as L from 'leaflet';
+import L from 'leaflet';
 import { ShipmentMap } from './shipment-map';
 import { MOCK_SHIPMENTS } from '../testing/shipments.mock';
 

@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl } from '@angular/forms';
 import {
   catchError,
   combineLatest,
@@ -12,17 +12,23 @@ import {
   tap,
 } from 'rxjs';
 import { ShipmentsService } from '../shipment.service';
-import { ShipmentStatus } from '../shipment.model';
+import { StatusFilter } from '../status-options';
 import { UiLibraryService } from '../ui-library-service';
 import { ShipmentTableMaterial } from '../shipment-table-material/shipment-table-material';
 import { ShipmentTableZorro } from '../shipment-table-zorro/shipment-table-zorro';
+import { ShipmentFiltersMaterial } from '../shipment-filters-material/shipment-filters-material';
+import { ShipmentFiltersZorro } from '../shipment-filters-zorro/shipment-filters-zorro';
 import { ShipmentMap } from '../shipment-map/shipment-map';
-
-type StatusFilter = ShipmentStatus | 'all';
 
 @Component({
   selector: 'app-shipment-list',
-  imports: [ReactiveFormsModule, ShipmentTableMaterial, ShipmentTableZorro, ShipmentMap],
+  imports: [
+    ShipmentFiltersMaterial,
+    ShipmentFiltersZorro,
+    ShipmentTableMaterial,
+    ShipmentTableZorro,
+    ShipmentMap,
+  ],
   templateUrl: './shipment-list.html',
 })
 export class ShipmentList {

@@ -1,8 +1,11 @@
-// Custom Theming for NG-ZORRO
-// For more information: https://ng.ant.design/docs/customize-theme/en
-@import '../node_modules/ng-zorro-antd/ng-zorro-antd.less';
-
-// Override less variables to here
-// View all variables: https://github.com/NG-ZORRO/ng-zorro-antd/blob/master/components/style/themes/default.less
-
-// @primary-color: #1890ff;
+// Only the NG-ZORRO components this app uses: the full stylesheet weighs over 500 kB.
+// Each entry.less also pulls in the styles that component depends on.
+// If you add a new nz-* component, add its entry.less here too.
+@import '../node_modules/ng-zorro-antd/style/default.less'; // theme variables
+@import '../node_modules/ng-zorro-antd/style/entry.less';
+@import '../node_modules/ng-zorro-antd/button/style/entry.less';
+@import '../node_modules/ng-zorro-antd/form/style/entry.less';
+@import '../node_modules/ng-zorro-antd/input/style/entry.less';
+@import '../node_modules/ng-zorro-antd/select/style/entry.less';
+@import '../node_modules/ng-zorro-antd/table/style/entry.less';
+@import '../node_modules/ng-zorro-antd/tag/style/entry.less';

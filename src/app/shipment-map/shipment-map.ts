@@ -8,7 +8,9 @@ import {
   input,
   viewChild,
 } from '@angular/core';
-import * as L from 'leaflet';
+// Default import, not `import * as L`: the namespace import is a frozen copy in the production bundle,
+// so the plugin below could not add L.markerClusterGroup to it
+import L from 'leaflet';
 import 'leaflet.markercluster';
 import { Shipment, ShipmentStatus } from '../shipment.model';
 

@@ -1,10 +1,12 @@
+import { formatDate } from '@angular/common';
 import { ValidatorFn } from '@angular/forms';
 
 // Control-level validator: the ETA can't be in the past
 export const notInPast: ValidatorFn = (control) => {
   const value = control.value as string;
   if (!value) return null;
-  const today = new Date().toISOString().slice(0, 10);
+  // The user's local date. toISOString() is UTC: in Dubai (UTC+4) it still says "yesterday" until 4 am
+  const today = formatDate(new Date(), 'yyyy-MM-dd', 'en-US');
   return value < today ? { pastDate: true } : null;
 };
 

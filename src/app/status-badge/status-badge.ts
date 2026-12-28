@@ -3,12 +3,13 @@ import { MatChipsModule } from '@angular/material/chips';
 import { NzTagModule } from 'ng-zorro-antd/tag';
 import { UiLibraryService } from '../ui-library-service';
 import { ShipmentStatus } from '../shipment.model';
+import { STATUS_LABELS } from '../status-options';
 
-const STATUS_META: Record<ShipmentStatus, { label: string; zorro: string; matBg: string }> = {
-  created:    { label: 'Created',    zorro: 'default', matBg: '#eceff1' },
-  in_transit: { label: 'In transit', zorro: 'blue',    matBg: '#e3f2fd' },
-  delivered:  { label: 'Delivered',  zorro: 'green',   matBg: '#e8f5e9' },
-  delayed:    { label: 'Delayed',    zorro: 'red',     matBg: '#ffebee' },
+const STATUS_META: Record<ShipmentStatus, { zorro: string; matBg: string }> = {
+  created:    { zorro: 'default', matBg: '#eceff1' },
+  in_transit: { zorro: 'blue',    matBg: '#e3f2fd' },
+  delivered:  { zorro: 'green',   matBg: '#e8f5e9' },
+  delayed:    { zorro: 'red',     matBg: '#ffebee' },
 };
 
 @Component({
@@ -18,11 +19,11 @@ const STATUS_META: Record<ShipmentStatus, { label: string; zorro: string; matBg:
     @switch (ui.library()) {
       @case ('material') {
         <mat-chip-set>
-          <mat-chip disableRipple [style.background-color]="meta().matBg">{{ meta().label }}</mat-chip>
+          <mat-chip disableRipple [style.background-color]="meta().matBg">{{ label() }}</mat-chip>
         </mat-chip-set>
       }
       @case ('zorro') {
-        <nz-tag [nzColor]="meta().zorro">{{ meta().label }}</nz-tag>
+        <nz-tag [nzColor]="meta().zorro">{{ label() }}</nz-tag>
       }
     }
   `,
@@ -31,4 +32,5 @@ export class StatusBadge {
   protected readonly ui = inject(UiLibraryService);
   readonly status = input.required<ShipmentStatus>();
   protected readonly meta = computed(() => STATUS_META[this.status()]);
+  protected readonly label = computed(() => STATUS_LABELS[this.status()]);
 }

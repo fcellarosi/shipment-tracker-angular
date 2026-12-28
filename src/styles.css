@@ -1,3 +1,8 @@
-/* You can add global styles to this file, and also import other style files */
+/* 'important': NG-ZORRO styles plain tags (a, h1, p...) outside any CSS layer, and those rules
+   would beat Tailwind utilities, which live in a layer. This flag lets the utilities win. */
+@import 'tailwindcss' important;
 
-@import 'tailwindcss';
+/* Shared by every page: white panel with a soft border */
+@utility card {
+  @apply rounded-xl border border-slate-200 bg-white shadow-sm;
+}

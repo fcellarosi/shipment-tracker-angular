@@ -21,6 +21,12 @@ describe('notInPast', () => {
   it('rejects a past date', () => {
     expect(notInPast(new FormControl('2026-12-08'))).toEqual({ pastDate: true });
   });
+
+  it("uses the user's local date, not UTC, just after midnight", () => {
+    vi.setSystemTime(new Date(2026, 11, 9, 0, 30)); // 00:30 local time on 9 December
+    expect(notInPast(new FormControl('2026-12-08'))).toEqual({ pastDate: true });
+    expect(notInPast(new FormControl('2026-12-09'))).toBeNull();
+  });
 });
 
 describe('differentCities', () => {
